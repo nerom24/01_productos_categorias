@@ -1,3 +1,39 @@
+# Proyecto: Productos y Categorías
+
+## Descripción
+
+Aplicación Laravel para la gestión de un catálogo de productos organizados por categorías. Incluye autenticación de usuarios (ya configurada con Flux UI) y un panel protegido donde los usuarios autenticados pueden administrar productos y categorías mediante interfaces construidas con componentes Flux.
+
+## Dominio principal
+
+### Modelos y relaciones
+
+- **Categoria**: tiene muchos `Producto` (hasMany).
+- **Producto**: pertenece a una `Categoria` (belongsTo). Campos esperados: `nombre`, `descripcion`, `precio`, `categoria_id`.
+
+### Estructura de rutas
+
+- Las rutas de gestión (`/productos`, `/categorias`) deben estar protegidas con el middleware `auth`.
+- Usar `Volt::route()` para componentes Volt de una sola página o `Route::get()` para vistas Blade simples con componentes Livewire.
+
+### Componentes Livewire / Volt
+
+- Los componentes de listado, creación y edición se ubican en `resources/views/livewire/`.
+- Usar componentes Flux (`<flux:table>`, `<flux:modal>`, `<flux:input>`, `<flux:button>`, etc.) para todas las interfaces.
+- Seguir el estilo funcional de Volt que usen los componentes existentes en `resources/views/livewire/settings/`.
+
+### Convenciones del proyecto
+
+- Nombres de modelos en español (singular): `Producto`, `Categoria`.
+- Nombres de tablas en español (plural): `productos`, `categorias`.
+- Factories y seeders deben existir para cada modelo de dominio.
+- Todos los formularios deben tener validación con mensajes en español.
+
+### Autenticación
+
+- Ya está configurada con Flux UI y Livewire Volt.
+- No modificar los componentes de auth existentes salvo que se solicite explícitamente.
+
 <laravel-boost-guidelines>
 === foundation rules ===
 
